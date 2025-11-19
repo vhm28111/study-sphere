@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Sphere</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body, html {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* Background with smooth zoom animation */
+    .background {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+    }
+
+    .college-img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      animation: zoomIn 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
+    }
+
+    /* Overlay with gradient for professional look */
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.85));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 3.2em;
+      margin-bottom: 50px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: bold;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .nav-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 250px;
+    }
+
+    .nav-buttons button {
+      padding: 15px;
+      font-size: 1.1em;
+      font-weight: bold;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(45deg, #0077cc, #00c6ff);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+
+    .nav-buttons button:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      background: linear-gradient(45deg, #005fa3, #0099cc);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="background">
+    <img src="image.jpg" alt="College Background" class="college-img" />
+    <div class="overlay">
+      <h1>Welcome to ISE Department</h1>
+      <div class="nav-buttons">
+        <button onclick="navigate('student')">Student Login</button>
+        <button onclick="navigate('teacher')">Teacher Login</button>
+        <button onclick="navigate('services')">Services</button>
+        <button onclick="navigate('contact')">Contact</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function navigate(page) {
+      switch (page) {
+        case 'student': window.location.href = 'student-login.html'; break;
+        case 'teacher': window.location.href = 'teacher login.html'; break;
+        case 'services': window.location.href = 'services.html'; break;
+        case 'contact': window.location.href = 'contact.html'; break;
+        default: alert('Page not found');
+      }
+    }
+  </script>
+</body>
+</html>

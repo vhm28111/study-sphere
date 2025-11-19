@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Teacher Login</title>
+    <style>
+        body{
+            font-family: Arial;
+            background:#f2f2f2;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+        .box{
+            background:white;
+            padding:20px;
+            width:300px;
+            border-radius:8px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+        input{
+            width:100%;
+            padding:10px;
+            margin:8px 0;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+        button{
+            width:100%;
+            padding:10px;
+            background:#0078ff;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:16px;
+        }
+        button:hover{
+            background:#005fcc;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <h3>Teacher Login</h3>
+
+        <input type="text" id="userid" placeholder="Enter User ID">
+        <input type="password" id="password" placeholder="Enter Password">
+        
+        <button onclick="login()">Login</button>
+    </div>
+
+    <script>
+        function login() {
+            let uid = document.getElementById("userid").value.trim();
+            let pw = document.getElementById("password").value.trim();
+
+            // Check for null/empty values
+            if (uid === "" || pw === "") {
+                alert("User ID and Password cannot be empty!");
+                return;
+            }
+
+            // Simple fixed login check
+            if (uid === "null" && pw === "null") {
+                alert("Login Successful!");
+                window.location.href = "teacher dashboard.html";  // redirect
+            } else {
+                alert("Invalid User ID or Password!");
+            }
+        }
+    </script>
+</body>
+</html>

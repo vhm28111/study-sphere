@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Login</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1e3c72, #2a5298); /* deep blue theme */
+    }
+
+    .login-box {
+      background: #ffffff;
+      padding: 35px 40px;
+      border-radius: 15px;
+      width: 340px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      animation: slideIn 1s ease-out;
+    }
+
+    h2 {
+      color: #1e3c72;
+      font-size: 1.8em;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      margin: 12px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1em;
+      transition: border 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    input:focus {
+      border: 1px solid #1e88e5;
+      box-shadow: 0 0 8px rgba(30,136,229,0.5);
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      background: linear-gradient(90deg, #1e88e5, #1565c0);
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1em;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .error {
+      margin-top: 10px;
+      color: #e53935;
+      font-size: 0.9em;
+    }
+
+    /* Animation for entry */
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>Student Login</h2>
+    <form onsubmit="handleLogin(event)">
+      <input type="text" id="USN" placeholder="Enter your USN" required />
+      <button type="submit">Login</button>
+      <div class="error" id="errorMsg"></div>
+    </form>
+  </div>
+
+  <script>
+    function handleLogin(e) {
+      e.preventDefault();
+      const USN = document.getElementById('USN').value.trim();
+      const errorMsg = document.getElementById('errorMsg');
+
+      if (USN === "") {
+        errorMsg.textContent = "Please enter your USN.";
+        return;
+      }
+
+      // ✅ Successful login simulation
+      localStorage.setItem("USN", USN);
+      window.location.href = "student dashboard.html";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<div class="section" style="background: #f9f9f9; border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 20px;">
+  <h3 style="color:#333; margin-bottom:15px;">📁 Download Study Materials</h3>
+  <div id="notesContainer" 
+       style="display: grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap: 15px;">
+  </div>
+</div>
+
+<div class="section" style="background: #f9f9f9; border: 1px solid #ddd; border-radius: 8px; padding: 20px;">
+  
+  <div>
+    <div style="background: #eee; border-radius: 20px; height: 25px; overflow: hidden;">
+      <div id="attendanceBar" style="background: #0077cc; height: 100%; width: 0%; text-align: center; color: white; font-weight: bold; line-height: 25px; border-radius: 20px;">
+        0%
+      </div>
+    </div>
+    
+</div>
+
+<script>
+  // Fetch uploaded notes
+  async function fetchNotes() {
+    try {
+      const res = await fetch("http://localhost:3000/api/student/notes");
+      const notes = await res.json();
+      const notesContainer = document.getElementById("notesContainer");
+
+      notesContainer.innerHTML = "";
+      notes.forEach(note => {
+        const card = document.createElement("div");
+        card.style.background = "#fff";
+        card.style.padding = "15px";
+        card.style.border = "1px solid #ddd";
+        card.style.borderRadius = "6px";
+        card.style.textAlign = "center";
+
+        card.innerHTML = `
+          <h4 style="color:#0077cc; font-size:15px; margin-bottom:10px;">${note.title}</h4>
+          <a href="http://localhost:3000${note.file_path}" download 
+             style="display:inline-block; padding:6px 12px; background:#0077cc; color:white; border-radius:4px; text-decoration:none; font-size:13px;">
+            ⬇ Download
+          </a>
+        `;
+        notesContainer.appendChild(card);
+      });
+    } catch (err) {
+      console.error(err);
+    }
+  } 
+  fetchNotes();
+</script>
